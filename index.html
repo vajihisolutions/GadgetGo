@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#1a1a1a">
+  <title>Stanley Tumbler Collection | Premium Animation</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap");
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      overflow-x: hidden;
+    }
+
+    body {
+      overflow-x: hidden;
+      font-family: "Montserrat", sans-serif;
+      height: 100svh;
+    }
+
+    .heading-style-2 {
+      color: #fff;
+      font-size: 50px;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    p {
+      color: #fff;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .logo a {
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .logo img {
+      width: 220px;
+      height: auto;
+    }
+
+    .slider-main {
+      min-height: 100vh;
+      background: radial-gradient(50% 50% at 50% 50%, #2a2a2a 0%, #1a1a1a 92.19%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+    #backgrounds {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    .background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .container {
+      position: relative;
+      left: calc(50% - (1140px / 2));
+      width: 50%;
+      padding-block: 100px;
+      max-width: 525px;
+      height: 100%;
+      z-index: 2;
+    }
+
+    .slider-content-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .slider-images {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      top: 0;
+      z-index: 2;
+    }
+
+    /* UNIFIED IMAGE SIZE: Consistent dimensions for all tumbler images */
+    .slider-image {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  filter: blur(25px);
+  transform: translate(-50%, -50%) scale(0.3);
+  transition: all 1s ease-in-out;
+  object-fit: contain;
+  width: 380px;
+  height: 380px;
+  max-width: 380px;
+  max-height: 380px;
+  min-width: 260px;
+  min-height: 260px;
+}  /* <-- ADD THIS CLOSING BRACE */
+
+    .slider-image.next {
+      opacity: 1;
+      filter: blur(35px);
+      left: 100%;
+      top: 10%;
+      transform: translate(-50%, -50%) scale(0.3);
+    }
+
+    .slider-image.active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0px);
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+    }
+
+    .slider-image.previous {
+      opacity: 1;
+      filter: blur(25px);
+      left: 95%;
+      top: 90%;
+      transform: translate(-50%, -50%) scale(0.3);
+    }
+
+    .slider-image.inactive {
+      opacity: 0;
+      filter: blur(35px);
+      left: 100%;
+      top: 100%;
+      transform: translate(-50%, -50%) scale(0.3);
+    }
+
+    .slider-content {
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    .product-title {
+      white-space: nowrap;
+    }
+
+    .product-description {
+      word-wrap: break-word;
+      white-space: normal;
+    }
+
+    .price-wrapper {
+      margin-top: 5px;
+      margin-bottom: 30px;
+    }
+
+    .price-label {
+      font-size: 20px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 0.5px;
+      margin-bottom: 5px;
+    }
+
+    .product-price {
+      font-size: 48px;
+      font-weight: 900;
+      color: #FFD966;
+      line-height: 1.2;
+    }
+
+    /* Order Now Button Styles */
+    .order-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #FFD966 0%, #FFB347 100%);
+      color: #1a1a1a;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 14px 42px;
+      border-radius: 50px;
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      border: none;
+      cursor: pointer;
+      font-family: "Montserrat", sans-serif;
+      margin-top: 10px;
+    }
+
+    .order-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.3);
+      background: linear-gradient(135deg, #FFE08C 0%, #FFC04C 100%);
+    }
+
+    .order-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Responsive adjustments for consistent image sizing */
+    @media screen and (max-width: 1199px) {
+      .heading-style-2 { font-size: 40px; }
+      .container { left: calc(50% - (920px / 2)); max-width: 475px; }
+      .slider-image { width: 340px; height: 340px; max-width: 340px; max-height: 340px; }
+      .logo img { width: 200px; }
+      .product-price { font-size: 42px; }
+      .order-btn { font-size: 16px; padding: 12px 36px; }
+    }
+
+    @media screen and (max-width: 991px) {
+      .heading-style-2 { font-size: 35px; }
+      .container { left: calc(50% - (720px / 2)); max-width: 405px; }
+      .slider-images { width: 45%; }
+      .slider-image { width: 280px; height: 280px; max-width: 280px; max-height: 280px; }
+      .logo img { width: 180px; }
+      .product-price { font-size: 36px; }
+      .order-btn { font-size: 15px; padding: 10px 32px; }
+    }
+
+    @media screen and (max-width: 767px) {
+      .slider-main { 
+        flex-direction: column; 
+        min-height: auto; 
+        padding: 40px 0; 
+      }
+      .container { 
+        position: relative; 
+        left: auto; 
+        padding: 0 20px; 
+        max-width: 100%; 
+        text-align: center; 
+      }
+      .slider-content-wrap { 
+        align-items: center; 
+      }
+      
+      .product-title {
+        white-space: normal;
+        word-break: keep-all;
+      }
+      
+      .product-description {
+        text-align: center;
+        padding: 0 10px;
+      }
+      
+      .slider-images { 
+        width: 100%; 
+        min-height: 360px; 
+        margin-top: 20px; 
+      }
+      .slider-image { 
+        width: 260px;
+        height: 260px;
+        max-width: 260px;
+        max-height: 260px;
+      }
+      .slider-image.active { 
+        left: 50%; 
+        top: 50%; 
+        transform: translate(-50%, -50%); 
+      }
+      .slider-image.previous { 
+        left: 80%; 
+        top: 85%; 
+        transform: translate(-50%, -50%) scale(0.25); 
+      }
+      .slider-image.next { 
+        left: 20%; 
+        top: 15%; 
+        transform: translate(-50%, -50%) scale(0.25); 
+      }
+      .logo img { 
+        width: 160px; 
+      }
+      .price-label {
+        font-size: 16px;
+      }
+      .product-price {
+        font-size: 32px;
+      }
+      .order-btn {
+        font-size: 14px;
+        padding: 10px 28px;
+      }
+    }
+
+    @media screen and (max-width: 575px) {
+      .heading-style-2 { 
+        font-size: 24px; 
+      }
+      p { 
+        font-size: 13px; 
+        line-height: 1.4; 
+      }
+      .slider-images { 
+        min-height: 280px; 
+      }
+      .slider-image { 
+        width: 200px;
+        height: 200px;
+        max-width: 200px;
+        max-height: 200px;
+      }
+      .logo img { 
+        width: 140px; 
+      }
+      .product-price {
+        font-size: 28px;
+      }
+      .price-label {
+        font-size: 14px;
+      }
+      .order-btn {
+        font-size: 13px;
+        padding: 8px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<section class="slider-main">
+    <div class="container">
+        <div class="logo">
+            <!-- Logo file renamed to logo.jpg -->
+            <a href="#"><img id="logo" src="logo.png" alt="Stanley Logo"></a>
+        </div>
+        <div class="slider-content-wrap">
+            <div class="slider-content">
+                <h2 class="heading-style-2 product-title">Stanley Quencher Tumbler</h2>
+                <p class="product-description">Premium insulated tumbler with ergonomic handle and modern matte finish, designed for daily hydration and travel use.</p>
+                <div class="price-wrapper">
+                    <div class="price-label">Starting from</div>
+                    <div class="product-price">₹399</div>
+                </div>
+                <a href="#" class="order-btn">ORDER NOW →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="slider-images">
+        <img class="slider-image" src="3.png" alt="Stanley Quencher Tumbler Black">
+        <img class="slider-image" src="2.png" alt="Stanley Quencher Tumbler Pink">
+        <img class="slider-image" src="1.png" alt="Detox Tumbler White">
+        <img class="slider-image" src="4.png" alt="Beverage sipper Tumbler Blue">
+        <!-- Duplicate images for seamless infinite loop animation -->
+        <img class="slider-image" src="3.png" alt="Stanley Quencher Tumbler Black">
+        <img class="slider-image" src="2.png" alt="Stanley Quencher Tumbler Pink">
+        <img class="slider-image" src="1.png" alt="Detox Tumbler White">
+        <img class="slider-image" src="4.png" alt="Beverage sipper Tumbler Blue">
+    </div>
+
+    <div id="backgrounds">
+        <!-- Background gradients: Black, Pink, Silver, Blue -->
+        <div class="background" style="background: radial-gradient(50% 50% at 50% 50%, #2C2C2C 0%, #121212 100%);"></div>
+        <div class="background" style="background: radial-gradient(50% 50% at 50% 50%, #FFB6C1 0%, #D44C6F 100%);"></div>
+        <!-- Silver metallic gradient -->
+        <div class="background" style="background: radial-gradient(50% 50% at 50% 50%, #E0E4E8 0%, #A0AAB5 100%);"></div>
+        <div class="background" style="background: radial-gradient(50% 50% at 50% 50%, #1E4D7B 0%, #0A2F44 100%);"></div>
+        <!-- duplicates for extended loop -->
+        <div class="background" style="background: radial-gradient(50% 50% at 50% 50%, #2C2C2C 0%, #121212 100%);"></div>
+        <div class="background" style="background: radial-gradient(50% 50% at 50% 50%, #FFB6C1 0%, #D44C6F 100%);"></div>
+        <div class="background" style="background: radial-gradient(50% 50% at 50% 50%, #E0E4E8 0%, #A0AAB5 100%);"></div>
+        <div class="background" style="background: radial-gradient(50% 50% at 50% 50%, #1E4D7B 0%, #0A2F44 100%);"></div>
+    </div>
+</section>
+
+<script>
+  // Product details - reviews removed, only title & description
+  const productData = [
+    { 
+      title: "Stanley Quencher Tumbler", 
+      description: "Premium insulated tumbler with ergonomic handle and modern matte finish, designed for daily hydration and travel use."
+    },
+    { 
+      title: "Stanley Quencher Tumbler", 
+      description: "Stylish reusable tumbler featuring a straw lid, sturdy side handle, and insulated body for convenient everyday use."
+    },
+    { 
+      title: "Detox Tumbler", 
+      description: "Minimal white insulated coffee mug with black handle, built-in straw lid, and decorative flower charm for a trendy aesthetic look."
+    },
+    { 
+      title: "Beverage sipper Tumbler", 
+      description: "Sleek stainless-steel travel mug with carry handle and vacuum insulation to keep beverages hot or cold for longer durations."
+    },
+    // Duplicates for smooth infinite carousel
+    { 
+      title: "Stanley Quencher H2.0 Tumbler", 
+      description: "Premium insulated tumbler with ergonomic handle and modern matte finish, designed for daily hydration and travel use."
+    },
+    { 
+      title: "Stanley Quencher Tumbler", 
+      description: "Stylish reusable tumbler featuring a straw lid, sturdy side handle, and insulated body for convenient everyday use."
+    },
+    { 
+      title: "Detox Tumbler", 
+      description: "Minimal white insulated coffee mug with black handle, built-in straw lid, and decorative flower charm for a trendy aesthetic look."
+    },
+    { 
+      title: "Beverage sipper Tumbler", 
+      description: "Sleek stainless-steel travel mug with carry handle and vacuum insulation to keep beverages hot or cold for longer durations."
+    }
+  ];
+
+  const backgrounds = document.querySelectorAll('.background');
+  const slider = document.querySelector('.slider-images');
+  const images = Array.from(slider.children);
+
+  let imageIndex = 0;
+  let isTransitioning = false;
+  let autoInterval;
+
+  const productTitle = document.querySelector('.product-title');
+  const productDescription = document.querySelector('.product-description');
+  const sliderContent = document.querySelector('.slider-content');
+
+  function updateContent(index) {
+    sliderContent.style.opacity = '0';
+    setTimeout(() => {
+      const dataIndex = index % productData.length;
+      productTitle.textContent = productData[dataIndex].title;
+      productDescription.textContent = productData[dataIndex].description;
+      sliderContent.style.opacity = '1';
+    }, 280);
+  }
+
+  function updateSlider() {
+    if (isTransitioning) return;
+    isTransitioning = true;
+    
+    // Reset classes for all images
+    images.forEach(image => {
+      image.classList.remove('active', 'previous', 'next', 'inactive');
+    });
+
+    // Active image
+    images[imageIndex].classList.add('active');
+
+    // Determine previous and next indices with cyclic wrap
+    const prevIndex = (imageIndex - 1 + images.length) % images.length;
+    const nextIndex = (imageIndex + 1) % images.length;
+    
+    images[prevIndex].classList.add('previous');
+    images[nextIndex].classList.add('next');
+
+    // All other images become inactive
+    images.forEach((image, idx) => {
+      if (idx !== imageIndex && idx !== prevIndex && idx !== nextIndex) {
+        image.classList.add('inactive');
+      }
+    });
+
+    // Update background gradient with smooth crossfade
+    backgrounds.forEach((background) => {
+      background.style.opacity = 0;
+    });
+    backgrounds[imageIndex].style.opacity = 1;
+    
+    // Update textual content (title, description)
+    updateContent(imageIndex);
+    
+    // After transition completes, unlock
+    setTimeout(() => {
+      isTransitioning = false;
+    }, 1000);
+    
+    // Advance index for next cycle
+    imageIndex = (imageIndex + 1) % images.length;
+  }
+
+  function initializeSlider() {
+    // Force initial active classes
+    images.forEach(img => img.classList.remove('active', 'previous', 'next', 'inactive'));
+    imageIndex = 0;
+    
+    const totalImages = images.length;
+    images[0].classList.add('active');
+    images[totalImages - 1].classList.add('previous');
+    images[1].classList.add('next');
+    
+    for (let i = 0; i < totalImages; i++) {
+      if (i !== 0 && i !== totalImages - 1 && i !== 1) {
+        images[i].classList.add('inactive');
+      }
+    }
+    
+    backgrounds.forEach(bg => bg.style.opacity = 0);
+    backgrounds[0].style.opacity = 1;
+    updateContent(0);
+    
+    if (autoInterval) clearInterval(autoInterval);
+    autoInterval = setInterval(() => {
+  if (!isTransitioning) {
+    updateSlider();
+  }
+}, 2000);
+  }
+
+  // Logo file renamed to logo.jpg - update the image source accordingly
+  const logoImg = document.getElementById('logo');
+  if (logoImg) {
+    // Ensure the logo source is set to logo.jpg as requested
+    logoImg.src = 'logo.jpg';
+    logoImg.alt = 'Stanley Logo';
+    // Add fallback in case logo.jpg doesn't load, but keep reference as requested
+    logoImg.onerror = function() {
+      console.log('Logo image not found, but keeping reference as logo.jpg');
+      // Optional: could add a default text but not needed for functionality
+    };
+  }
+
+  // Order button interaction
+  const orderBtn = document.querySelector('.order-btn');
+  if (orderBtn) {
+    orderBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Thank you for your interest! Proceed to checkout.');
+    });
+  }
+
+  // Start animation after full load
+  window.addEventListener('load', () => {
+    imageIndex = 0;
+    initializeSlider();
+  });
+</script>
+
+</body>
+</html>
